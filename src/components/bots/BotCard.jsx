@@ -19,13 +19,18 @@ import {
   MenuTrigger,
 } from '@/components/ui/menu'
 import { cn } from '@/lib/utils'
-import { SUPPORTED_GEMINI_MODELS } from '@/services/conversation.service'
+import {
+  DEFAULT_GEMINI_MODEL,
+  SUPPORTED_GEMINI_MODELS,
+} from '@/services/conversation.service'
 
 function getModelLabel(modelValue) {
   return (
     SUPPORTED_GEMINI_MODELS.find((item) => item.value === modelValue)?.label ||
     modelValue ||
-    'Gemini 2.5 Flash'
+    SUPPORTED_GEMINI_MODELS.find((item) => item.value === DEFAULT_GEMINI_MODEL)
+      ?.label ||
+    DEFAULT_GEMINI_MODEL
   )
 }
 

@@ -29,7 +29,10 @@ import {
 import { Textarea } from '@/components/ui/textarea'
 import { BOT_CATEGORIES, BOT_ICON_OPTIONS } from '@/data/defaultBots'
 import { cn } from '@/lib/utils'
-import { SUPPORTED_GEMINI_MODELS } from '@/services/conversation.service'
+import {
+  DEFAULT_GEMINI_MODEL,
+  SUPPORTED_GEMINI_MODELS,
+} from '@/services/conversation.service'
 import { formatNumber } from '@/utils/formatDate.util'
 import { validateBotForm } from '@/utils/validation.util'
 
@@ -71,8 +74,10 @@ export function BotFormDialog({
   const [category, setCategory] = useState(() => bot?.category || 'Custom')
   const [icon, setIcon] = useState(() => bot?.icon || 'bot')
   const [avatarUrl, setAvatarUrl] = useState(() => bot?.avatar_url || '')
-  const [defaultModel, setDefaultModel] = useState(
-    () => bot?.default_model || 'gemini-2.5-flash',
+  const [defaultModel, setDefaultModel] = useState(() =>
+    SUPPORTED_GEMINI_MODELS.some((m) => m.value === bot?.default_model)
+      ? bot.default_model
+      : DEFAULT_GEMINI_MODEL,
   )
   const [systemPersona, setSystemPersona] = useState(
     () => bot?.system_persona || '',

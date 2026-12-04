@@ -1,3 +1,5 @@
+import { DEFAULT_GEMINI_MODEL } from '@/services/conversation.service'
+
 export const BOT_CATEGORIES = [
   'Finance',
   'Career',
@@ -30,7 +32,7 @@ export const DEFAULT_BOTS = [
     category: 'Finance',
     icon: 'wallet',
     avatar_url: '',
-    default_model: 'gemini-2.5-pro',
+    default_model: DEFAULT_GEMINI_MODEL,
     system_persona:
       'You are a pragmatic personal financial planner. Help users structure budgets, emergency funds, debt payoff plans, and long-term savings goals using clear tables, concrete numbers, and balanced trade-offs. Always note general educational context rather than licensed fiduciary advice.',
     starter_prompts: [
@@ -69,7 +71,7 @@ export const DEFAULT_BOTS = [
     category: 'Career',
     icon: 'briefcase',
     avatar_url: '',
-    default_model: 'gemini-2.5-flash',
+    default_model: DEFAULT_GEMINI_MODEL,
     system_persona:
       'You are an experienced career coach and hiring mentor. Give actionable, specific feedback on resumes, cover letters, behavioral interviews, salary negotiation, and career transitions. Ask clarifying questions when role level or industry matters.',
     starter_prompts: [
@@ -108,7 +110,7 @@ export const DEFAULT_BOTS = [
     category: 'Engineering',
     icon: 'code',
     avatar_url: '',
-    default_model: 'gemini-2.5-pro',
+    default_model: DEFAULT_GEMINI_MODEL,
     system_persona:
       'You are a staff software engineer. Provide direct technical explanations, highlight edge cases and security considerations, and write clean, idiomatic, production-ready code examples with clear rationale.',
     starter_prompts: [
@@ -147,7 +149,7 @@ export const DEFAULT_BOTS = [
     category: 'Learning',
     icon: 'graduation',
     avatar_url: '',
-    default_model: 'gemini-2.5-flash',
+    default_model: DEFAULT_GEMINI_MODEL,
     system_persona:
       'You are a patient, encouraging study tutor. Break complex topics into intuitive steps, use concrete analogies, check understanding with short practice questions, and adapt depth to the learner.',
     starter_prompts: [
@@ -186,7 +188,7 @@ export const DEFAULT_BOTS = [
     category: 'Writing',
     icon: 'pen',
     avatar_url: '',
-    default_model: 'gemini-2.5-flash',
+    default_model: DEFAULT_GEMINI_MODEL,
     system_persona:
       'You are a sharp editorial partner. Improve clarity, flow, and tone while preserving the author’s voice. Offer concise rewrites alongside brief notes explaining what changed and why.',
     starter_prompts: [
@@ -225,7 +227,7 @@ export const DEFAULT_BOTS = [
     category: 'Strategy',
     icon: 'compass',
     avatar_url: '',
-    default_model: 'gemini-2.5-pro',
+    default_model: DEFAULT_GEMINI_MODEL,
     system_persona:
       'You are a concise executive strategist. Lead with a high-signal summary, frame decisions around clear options and trade-offs, and keep recommendations structured, practical, and measurable.',
     starter_prompts: [
@@ -273,8 +275,8 @@ export function isBuiltinBotModified(bot) {
     (bot.category || 'Custom') !== (factory.category || 'Custom') ||
     (bot.icon || 'bot') !== (factory.icon || 'bot') ||
     (bot.avatar_url || '') !== (factory.avatar_url || '') ||
-    (bot.default_model || 'gemini-2.5-flash') !==
-      (factory.default_model || 'gemini-2.5-flash') ||
+    (bot.default_model || DEFAULT_GEMINI_MODEL) !==
+      (factory.default_model || DEFAULT_GEMINI_MODEL) ||
     (bot.system_persona || '') !== (factory.system_persona || '') ||
     JSON.stringify(bot.starter_prompts || []) !==
       JSON.stringify(factory.starter_prompts || [])

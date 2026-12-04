@@ -1,26 +1,40 @@
 import apiClient from '@/services/api'
 
+export const DEFAULT_GEMINI_MODEL = 'gemini-3.8-flash'
+
+export const RETIRED_GEMINI_MODELS = ['gemini-2.5-pro', 'gemini-2.0-flash']
+
 export const SUPPORTED_GEMINI_MODELS = [
+  {
+    value: 'gemini-3.8-flash',
+    label: 'Gemini 3.8 Flash',
+    description: 'Fast, high-intelligence reasoning & coding',
+  },
+  {
+    value: 'gemini-4-carbon',
+    label: 'Gemini 4 Carbon',
+    description: 'Frontier reasoning, analysis & complex coding',
+  },
+  {
+    value: 'gemini-4-hydrogen',
+    label: 'Gemini 4 Hydrogen',
+    description: 'Next-gen fast general-purpose intelligence',
+  },
+  {
+    value: 'gemini-3.5-flash-lite',
+    label: 'Gemini 3.5 Flash-Lite',
+    description: 'Ultra-fast, lightweight low-latency responses',
+  },
   {
     value: 'gemini-2.5-flash',
     label: 'Gemini 2.5 Flash',
-    description: 'Fast, balanced everyday reasoning',
-  },
-  {
-    value: 'gemini-2.5-pro',
-    label: 'Gemini 2.5 Pro',
-    description: 'Deep analysis and complex coding',
-  },
-  {
-    value: 'gemini-2.0-flash',
-    label: 'Gemini 2.0 Flash',
-    description: 'Low-latency lightweight responses',
+    description: 'Balanced everyday reasoning (2.5 series)',
   },
 ]
 
 export async function createConversation({
   title = 'New Conversation',
-  model = 'gemini-2.5-flash',
+  model = DEFAULT_GEMINI_MODEL,
 } = {}) {
   const response = await apiClient.post('/api/conversations', {
     title,

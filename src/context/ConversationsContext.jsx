@@ -3,6 +3,7 @@ import { ConversationsContext } from '@/context/contexts'
 import { useAuth } from '@/hooks/useAuth'
 import { useDebounce } from '@/hooks/useDebounce'
 import {
+  DEFAULT_GEMINI_MODEL,
   createConversation,
   deleteConversation,
   listConversations,
@@ -23,7 +24,7 @@ export function ConversationsProvider({ children }) {
   const [searchQuery, setSearchQuery] = useState('')
   const debouncedSearch = useDebounce(searchQuery, 280)
 
-  const [selectedModel, setSelectedModel] = useState('gemini-2.5-flash')
+  const [selectedModel, setSelectedModel] = useState(DEFAULT_GEMINI_MODEL)
   const [conversations, setConversations] = useState([])
   const [meta, setMeta] = useState(DEFAULT_META)
   const [loadedQueryKey, setLoadedQueryKey] = useState(null)

@@ -16,14 +16,17 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { cn } from '@/lib/utils'
-import { SUPPORTED_GEMINI_MODELS } from '@/services/conversation.service'
+import {
+  DEFAULT_GEMINI_MODEL,
+  SUPPORTED_GEMINI_MODELS,
+} from '@/services/conversation.service'
 import { formatNumber } from '@/utils/formatDate.util'
 
 const MAX_PROMPT_LENGTH = 16000
 
 export function PromptComposer({
   chatbotName = 'Assistant',
-  activeModel = 'gemini-2.5-flash',
+  activeModel = DEFAULT_GEMINI_MODEL,
   onModelChange,
   isSubmitting = false,
   isAiTyping = false,
@@ -39,6 +42,18 @@ export function PromptComposer({
   const lastCompositionEndAtRef = useRef(null)
   const [content, setContent] = useState('')
 
+  const selectItems = SUPPORTED_GEMINI_MODELS.some(
+    (model) => model.value === activeModel,
+  )
+    ? SUPPORTED_GEMINI_MODELS
+    : [
+        ...SUPPORTED_GEMINI_MODELS,
+        {
+          value: activeModel,
+          label: `${activeModel} (Legacy)`,
+          description: 'Previously saved conversation model',
+        },
+      ]
   const trimmedLength = content.trim().length
   const isBusy = isSubmitting || isAiTyping || isStreaming
   const isCoolingDown = cooldownSeconds > 0
@@ -123,7 +138,7 @@ export function PromptComposer({
             <div className="flex min-w-0 items-center gap-2">
               <Select
                 disabled={disabled || isBusy}
-                items={SUPPORTED_GEMINI_MODELS}
+                items={selectItems}
                 onValueChange={(nextModel) => {
                   if (nextModel) {
                     onModelChange?.(nextModel)
@@ -145,13 +160,13 @@ export function PromptComposer({
                 <SelectPopup
                   align="start"
                   alignItemWithTrigger={false}
-                  className="w-68"
+                  className="w-72"
                   side="top"
                   sideOffset={8}
                 >
                   <SelectGroup>
                     <SelectGroupLabel>Gemini Model</SelectGroupLabel>
-                    {SUPPORTED_GEMINI_MODELS.map((model) => (
+                    {selectItems.map((model) => (
                       <SelectItem
                         key={model.value}
                         className="rounded-lg py-2"

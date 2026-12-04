@@ -8,6 +8,10 @@ import {
 import { useAuth } from '@/hooks/useAuth'
 import { useConversations } from '@/hooks/useConversations'
 import { useTheme } from '@/hooks/useTheme'
+import {
+  DEFAULT_GEMINI_MODEL,
+  RETIRED_GEMINI_MODELS,
+} from '@/services/conversation.service'
 
 const BOTS_STORAGE_PREFIX = 'ai_chatbot_bots_v1'
 const ACTIVE_BOT_STORAGE_PREFIX = 'ai_chatbot_active_bot_v1'
@@ -59,8 +63,29 @@ function loadBotsForUser(userId) {
     const parsed = JSON.parse(raw)
     if (!Array.isArray(parsed) || parsed.length === 0) return DEFAULT_BOTS
 
-    const byId = new Map(parsed.map((bot) => [bot.id, bot]))
-    const merged = [...parsed]
+    const retiredSet = new Set(RETIRED_GEMINI_MODELS)
+    const normalizedStored = parsed.map((bot) => {
+      if (!bot || typeof bot !== 'object') return bot
+      const factory = bot.is_builtin ? getDefaultBotById(bot.id) : null
+
+      // Refresh untouched built-in bots to latest factory defaults
+      if (factory && !bot.updated_at) {
+        return { ...factory }
+      }
+
+      // Migrate any stored bot still pointing at a retired model ID
+      if (retiredSet.has(bot.default_model)) {
+        return {
+          ...bot,
+          default_model: factory?.default_model || DEFAULT_GEMINI_MODEL,
+        }
+      }
+
+      return bot
+    })
+
+    const byId = new Map(normalizedStored.map((bot) => [bot.id, bot]))
+    const merged = [...normalizedStored]
 
     for (const builtin of DEFAULT_BOTS) {
       if (!byId.has(builtin.id)) {
@@ -192,7 +217,7 @@ export function BotsProvider({ children }) {
       category: input.category || 'Custom',
       icon: input.icon || 'bot',
       avatar_url: (input.avatar_url || '').trim(),
-      default_model: input.default_model || 'gemini-2.5-flash',
+      default_model: input.default_model || DEFAULT_GEMINI_MODEL,
       system_persona: (input.system_persona || '').trim(),
       starter_prompts: normalizeStarterPrompts(input.starter_prompts),
       is_builtin: false,
